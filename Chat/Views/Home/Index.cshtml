@@ -1,8 +1,111 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
-}
+﻿<style>
+    #userPanel {
+        max-height: 450px;
+        overflow-y: auto;
+    }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    .teste {
+        background-color: black;
+    }
+
+    .list-users li {
+        padding: 4px 0;
+    }
+
+    .list-users li:hover {
+        background-color: #f8f9fa;
+        border-radius: 5px;
+    }
+
+    .message {
+        max-width: 75%;
+        padding: 10px 15px;
+        border-radius: 20px;
+        margin-bottom: 10px;
+        word-break: break-word;
+        position: relative;
+        display: inline-block;
+        clear: both;
+    }
+
+    .massage.self {
+        background-color: #d1e7dd;
+        color: #0f5132;
+        align-self: flex-end;
+        float: right;
+    }
+
+    .message.other {
+        background-color: #f1f1f1;
+        color: #333;
+        align-self: flex-start;
+        float: left;
+    }
+
+    #messagesArea {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .message-system {
+        text-align: center;
+        font-style: italic;
+        color: #6c757d;
+        margin: 10px 0;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-3 mb-4">
+            <div id="userPanel" class="users card shadow-sm rounded-3">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0 text-primary">
+                        <i class="bi bi-people-fill me-2"></i>Online
+                    </h5>
+                </div>
+                <div class="card-body p-2">
+                    <ul id="onlineUsers" class="list-users list-unstyled mb-0">
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-12 col-md-9">
+            <div class="card shadow-lg rounded-3">
+                <div class="card-header bg-primary text-white text-center">
+                    <h4>Chat em Tempo Real - Sala: <span id="room_name"></span></h4>
+                    <small id="users"></small>
+                </div>
+                <div class="card-body">
+
+                    <div class="mb-3">
+
+                        <div id="messagesArea" class="mb-3 p-3 border rounded" style="height: 350px; overflow-y: auto;">
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center position-relative">
+                        <div class="flex-grow-1 me-2">
+                            <input type="text" id="message" class="form-control" placeholder="Digite sua mensagem..."/>
+                        </div>
+                        <button type="button" id="emoji-btn" class="btn btn-light justify-content-end position-absolute"
+                                style="right: 75px; background: white;">😊
+                        </button>
+                        <div id="emoji-picker" style="position: absolute; bottom: 40px; right: 80px;"></div>
+                        <button id="send" class="btn btn-success">
+                            <i class="bi bi-send-fill"></i> Enviar
+                        </button>
+                    </div>
+                    <div class="d-flex justify-content-center mt-3">
+                        <button id="exit" class="btn btn-danger w-50">Sair da Sala</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
+
+<audio id="audio_notification" src="/sounds/bip.wav" preload="auto"></audio>
+
