@@ -25,7 +25,6 @@ $(function () {
     var connection = new signalR.HubConnectionBuilder().withUrl("/chat").build();
 
     connection.on("SystemMessage", function (message) {
-        debugger;
         const messageArea = document.getElementById("messagesArea");
 
         const msgSystem = document.createElement("div");
