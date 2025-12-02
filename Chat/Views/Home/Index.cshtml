@@ -28,7 +28,7 @@
         clear: both;
     }
 
-    .massage.self {
+    .message.self {
         background-color: #d1e7dd;
         color: #0f5132;
         align-self: flex-end;
@@ -52,6 +52,40 @@
         font-style: italic;
         color: #6c757d;
         margin: 10px 0;
+    }
+
+    .message-user {
+        font-size: 14px;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 6px;
+        letter-spacing: 0.3px;
+    }
+
+    .message-content {
+        font-size: 15px;
+        font-weight: 400;
+        color: #34495e;
+        line-height: 1.5;
+        margin-bottom: 8px;
+        word-wrap: break-word;
+    }
+
+    .message-time {
+        font-size: 11px;
+        font-weight: 500;
+        color: #999;
+        text-align: end;
+        opacity: 0.8;
+        font-style: italic;
+    }
+    
+    .message.self .message-user {
+        color: #27ae60; 
+    }
+
+    .message.other .message-user {
+        color: #2980b9;
     }
 </style>
 
@@ -81,7 +115,6 @@
                 <div class="card-body">
 
                     <div class="mb-3">
-
                         <div id="messagesArea" class="mb-3 p-3 border rounded" style="height: 350px; overflow-y: auto;">
                         </div>
                     </div>

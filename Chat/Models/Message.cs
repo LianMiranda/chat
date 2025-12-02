@@ -2,13 +2,12 @@ namespace Chat.Models;
 
 public class Message
 {
-    public Message(int id, string user, string content, string room, DateTime sentOn)
+    public Message(string user, string content, string room)
     {
-        Id = id;
         User = user;
         Content = content;
         Room = room;
-        SentOn = sentOn;
+        SentOn = DateTime.Now;
     }
 
     public int Id { get; private set; }
